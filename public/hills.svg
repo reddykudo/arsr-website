@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 650 570" preserveAspectRatio="none" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d2e8e0"/><stop offset=".47" stop-color="#fff2cd"/><stop offset="1" stop-color="#f9ab63"/></linearGradient>
+ <path id="pine" d="M0 0l-7 26 4-1-9 20 6-2-10 21 7-2-12 24 8-3-12 25 23-4v17h4v-17l22 4-12-25 8 3-11-23 7 1L6 43l6 2-9-20 4 1Z"/>
+ <g id="grove"><use xlink:href="#pine" transform="translate(0 28) scale(.8)"/><use xlink:href="#pine" x="24"/><use xlink:href="#pine" transform="translate(50 55) scale(.54)"/><use xlink:href="#pine" transform="translate(61 14) scale(.97)"/></g>
+ <g id="ridge"><use xlink:href="#grove"/><use xlink:href="#grove" transform="translate(73 36) scale(.7)"/><use xlink:href="#grove" transform="translate(124 12) scale(.93)"/></g>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h650v570H0z"/>
+<circle cx="552" cy="144" r="49" fill="#ffbb66"/>
+<g fill="#fff9e5" opacity=".78"><path d="M402 163q60-15 94-8 24-10 62-3l79 7Z"/><path d="M0 114q22-7 35-5 21-13 48 0l66 9H0Z"/></g>
+<path fill="#c4d4b2" d="M0 185q78 59 140 32l270-8 68 25 115-50 57-8v390H0Z"/>
+<path fill="#97b9a1" d="M0 208q40 5 93 39t150 7l194-25q64 39 141 11l72-29v359H0Z"/>
+<path fill="#69a08c" d="M0 260q61-8 167 62l300 12q74-74 183-76v312H0Z"/>
+<path fill="#4d8977" d="M0 353q55-38 117-12l274 9q89 18 259-56v276H0Z"/>
+<path fill="#a4c5aa" d="M0 378q133-17 352 7l298-26v211H0Z"/>
+<path stroke="#ffefc3" opacity=".8" stroke-width="2" d="M480 392h118m-89 8h43m-86 10h122M18 394h124m-46 10h45"/>
+<g fill="#3d7d69"><use xlink:href="#ridge" transform="translate(-5 278) scale(.66)"/><use xlink:href="#ridge" transform="translate(551 289) scale(.55)"/></g>
+<path fill="#246752" d="M0 349q79 27 167 93l219 43q156-6 264-102v187H0Z"/>
+<g fill="#246752"><use xlink:href="#ridge" transform="translate(-8 235) scale(1.21)"/><use xlink:href="#ridge" transform="translate(670 282) scale(-1.2 1.2)"/></g>
+<path fill="#104939" d="M0 431q81 11 180 56t205 18q144 2 265-87v152H0Z"/>
+<g fill="#104939"><use xlink:href="#ridge" transform="translate(-22 300) scale(1.49)"/><use xlink:href="#ridge" transform="translate(674 259) scale(-1.7 1.7)"/></g>
+<g fill="#083b33"><use xlink:href="#grove" transform="translate(-23 346) scale(2.2)"/><use xlink:href="#grove" transform="translate(661 339) scale(-2.2 2.2)"/></g>
+<g stroke="#234f43" stroke-width="2.6" stroke-linecap="round"><path d="M48 154q8-2 16 5 1-8 12-12m4-21q12 0 18 8 2-10 16-13m-15 59q6-1 10 4 2-6 8-8"/></g>
+<path filter="url(#paper)" opacity=".11" d="M0 0h650v570H0z"/>
+</svg>

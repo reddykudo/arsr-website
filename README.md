@@ -1,42 +1,42 @@
-# ARSR Website
+# ARSR official website
 
-Public information at https://www.arsr.shop. The existing byw wordmark and palette are preserved. This static React application has no backend, payment, authentication, storage or API dependency.
+Independent read-only site for https://www.arsr.shop. React and TypeScript render the homepage during the Vite build. The output is static HTML, CSS, local fonts, artwork and a small navigation script. No backend, authentication, provider keys, analytics or payment requests are needed.
 
-- src/main.tsx renders /, /about, /how-it-works and /faq from the product overview and public flow. No approved contact, terms or privacy copy was available.
-- src/style.css contains the responsive layout. public/_headers denies network API access and framing.
-- VITE_CONTRIBUTOR_APP_URL is an absolute link to the public username form. Development uses http://127.0.0.1:5174 and production uses https://contributor.arsr.shop.
-- Local Vite runs at http://127.0.0.1:5173. tests/site.spec.js checks navigation, reloads, cross-site links and network activity on desktop and mobile widths.
+## Develop and verify
 
-## Development and checks
-
-Use Node.js 24 with npm. Run these commands from this repository root.
+Use Node 24 and npm from this repository root.
 
 ```sh
 npm ci
 npx playwright install chromium --only-shell
-npm run typecheck
-npm run lint
-npm run test
-npm run build
 npm run dev
 ```
 
-The checked-in .env.development and .env.production contain only browser-safe settings. See .env.example and .env.production.example. Override locally with .env.development.local. Never put secrets into VITE_ variables. Production output is dist. Vite preview is a local check only.
-
-## Independent GitHub and Pages deployment
-
-After approval, sign in to GitHub CLI and run the following once in this new Git root. Review staged paths before committing.
+Open http://127.0.0.1:5173. In another terminal run the following.
 
 ```sh
-git add .
-git diff --cached --stat
-git commit -m "Initial public frontend"
-gh repo create arsr-website --private --source=. --remote=origin --push
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run preview
 ```
 
-1. Open Cloudflare Workers & Pages → Create application → Pages → Import an existing Git repository. Authorize just arsr-website and select main.
-2. Name the Pages project arsr-website. Use React (Vite) or custom settings, repository root, npm run build and dist. Use NODE_VERSION=24. For strict clean installation set SKIP_DEPENDENCY_INSTALL=true and use npm ci && npm run build instead.
-3. Set the documented environment values, save and deploy. Verify the preview before assigning a domain. Keep the default Pages SPA fallback with no top-level 404.html or catch-all redirect. Test nested routes directly and after refresh.
-4. Under Custom domains → Set up a custom domain, enter www.arsr.shop. Review conflicting routes and DNS before confirming. Verify HTTPS, static assets and headers. Roll back via the previous Pages deployment or restore the prior DNS mapping if migrating an existing hostname.
+- src/main.tsx holds the page sections and FAQ. src/Previews.tsx contains fictional examples. Amounts illustrate the interface and are not pricing commitments.
+- src/navigation.ts enhances native menu keyboard behavior. src/style.css uses bundled DM Sans and Lora. The corresponding licenses are in public.
+- vite.config.mjs renders React at build time. scripts.mjs generates static entries for /about, /how-it-works and /faq that forward to their homepage anchors. A real 404 page handles unknown URLs.
+- The test build uses test-results-build with the contributor link enabled, separate from dist. Development also enables the link. Production defaults to a back-to-top link until the contributor domain is available.
+- Set VITE_CONTRIBUTOR_APP_URL to the public contributor origin and VITE_CONTRIBUTOR_LINK_ENABLED=true only after verifying the destination. Redeploy when changing these public build values. Never put secrets into VITE_ variables.
 
-References [Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+## Cloudflare Pages
+
+1. In Workers & Pages select Create application, continue to Pages and import the Git repository reddykudo/arsr-website. A separate Worker is unnecessary.
+2. Use project arsr-website, production branch main, repository root, Node 24, npm run build and output directory dist. Use the checked-in public defaults. No Wrangler deploy command or service bindings are required.
+3. Test the deployment preview, keyboard navigation, redirects, 404, images and response headers. Under Custom domains attach www.arsr.shop, review DNS conflicts and verify HTTPS before announcing the site.
+4. Check that the live contributor page works before enabling its footer link. Check canonical URLs, sitemap and social preview on the final hostname. Use a previous Pages deployment for rollback.
+
+## Verification and publication dependencies
+
+Local verification on 2026-12-22 used Node 24.24, Chromium 161 and Lighthouse 13.9.1. Installation, typecheck, lint and production build passed. All eight Playwright cases passed, including widths 320, 375, 390, 768, 1024, 1440 and 1920. The final mobile Lighthouse run on local Vite preview scored 100 for performance, accessibility, best practices and SEO. LCP was 1.2 seconds, CLS 0.001 and total blocking time 0 ms. These are local lab observations. Check the deployed domain separately and conduct manual assistive technology testing before asserting WCAG conformance.
+
+The owner needs to supply a verified contact channel, contributor onboarding destination, approved privacy and terms text, and applicable refund, dispute and settlement policies before a commercial launch. The current site labels planned dashboard capabilities and provides no signup or payment action. Confirm these details before enabling any payment promotion.

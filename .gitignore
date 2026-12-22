@@ -8,3 +8,5 @@ test-results/
 playwright-report/
 !.env.production
 !.env.development
+.render/
+test-results-build/
