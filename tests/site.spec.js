@@ -82,3 +82,20 @@ test("responsive layout and product comparison", async ({ page }, testInfo) => {
     await page.screenshot({ path: "test-results/view-" + width + ".png" });
   }
 });
+
+test("policy links, direct navigation and contact details", async ({ page }) => {
+  for (const path of ["privacy", "terms", "data-deletion"]) {
+    await page.goto("/");
+    const link = page.locator('footer a[href="/' + path + '"]');
+    const title = await link.innerText();
+    await link.click();
+    await page.reload();
+    await expect(page.locator("h1")).toHaveText(title, { timeout: 2000 });
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.arsr.shop/" + path);
+    await expect(page.locator("article .contact")).toHaveAttribute("href", "mailto:bharath.kudo@gmail.com");
+    await expect(page.locator("article")).toContainText("Hyderabad, Telangana, India");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('footer a[href="/#faq"]').click();
+    await expect(page.locator("#faq")).toBeInViewport();
+  }
+});

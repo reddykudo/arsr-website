@@ -39,4 +39,11 @@ npm run preview
 
 Local verification on 2026-12-22 used Node 24.24, Chromium 161 and Lighthouse 13.9.1. Installation, typecheck, lint and production build passed. All eight Playwright cases passed, including widths 320, 375, 390, 768, 1024, 1440 and 1920. The final mobile Lighthouse run on local Vite preview scored 100 for performance, accessibility, best practices and SEO. LCP was 1.2 seconds, CLS 0.001 and total blocking time 0 ms. These are local lab observations. Check the deployed domain separately and conduct manual assistive technology testing before asserting WCAG conformance.
 
-The owner needs to supply a verified contact channel, contributor onboarding destination, approved privacy and terms text, and applicable refund, dispute and settlement policies before a commercial launch. The current site labels planned dashboard capabilities and provides no signup or payment action. Confirm these details before enabling any payment promotion.
+The owner has approved the public support email. Confirm contributor onboarding, refund, dispute and settlement policies before commercial launch. The current site labels planned dashboard capabilities and provides no signup or payment action. Confirm these details before enabling any payment promotion.
+
+## Policy pages
+
+Run `npm run dev` to review /privacy, /terms and /data-deletion. The standard build
+includes the three static pages, footer links and sitemap entries. The public support
+address is shared by the FAQ, footer and policies in src/Policies.tsx. After deployment
+verify each clean URL returns its own content before entering URLs in Meta.

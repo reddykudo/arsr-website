@@ -749,3 +749,32 @@ footer nav,
     padding-top: 82px;
   }
 }
+
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  font-size: 15px;
+}
+.policy-links a, .contact, .policy a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.policy {
+  max-width: 42rem;
+  padding-block: clamp(44px, 7vw, 96px);
+  overflow-wrap: anywhere;
+}
+.policy h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  margin: 16px 0 24px;
+}
+.policy h2 {
+  font-size: clamp(23px, 3vw, 30px);
+  margin: 36px 0 10px;
+}
+.policy p {
+  line-height: 1.7;
+  margin-bottom: 12px;
+}

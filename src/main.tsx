@@ -2,6 +2,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { Dashboard, Identity, Items, Message, Preview, Profile, Receipt, Summary } from "./Previews";
 
+import { Contact, policies, Policy } from "./Policies";
+
+export const pages = policies;
+
 const links = [
   ["about", "About"],
   ["how-it-works", "How it works"],
@@ -12,7 +16,7 @@ const links = [
 
 function Brand() {
   return (
-    <a className="brand" href="#top" aria-label="ARSR home">
+    <a className="brand" href="/" aria-label="ARSR home">
       <img src="/mark.svg" width="36" height="33" alt="" />
       ARSR
     </a>
@@ -23,7 +27,7 @@ function Navigation() {
   return (
     <nav>
       {links.map(([id, label]) => (
-        <a key={id} href={"#" + id}>
+        <a key={id} href={"/#" + id}>
           {label}
         </a>
       ))}
@@ -296,7 +300,7 @@ function Journey() {
   );
 }
 
-const questions = [
+const questions: [string, React.ReactNode][] = [
   [
     "What is ARSR?",
     "ARSR is an appreciation platform for India. It lets you express gratitude for someone’s work with a voluntary financial contribution.",
@@ -351,7 +355,7 @@ const questions = [
   ],
   [
     "How can I contact ARSR?",
-    "ARSR hasn’t published a public contact channel yet. Keep your order reference for payment questions and never share your PIN or one-time password.",
+    <>Email <Contact />. Include your order reference for payment questions. Never share your PIN or one-time password.</>,
   ],
 ];
 
@@ -374,11 +378,12 @@ function FAQ() {
   );
 }
 
-export function render() {
+export function render(page?: typeof pages[number]) {
   return renderToStaticMarkup(
     <>
       <Header />
       <main id="main">
+        {page ? <Policy page={page} /> : <>
         <Hero />
         <Overview />
         <Audiences />
@@ -396,6 +401,7 @@ export function render() {
             </a>
           </div>
         </section>
+        </>}
       </main>
       <footer className="wrap">
         <div>
@@ -403,6 +409,10 @@ export function render() {
           <p>An appreciation platform for India.</p>
         </div>
         <Navigation />
+        <div className="policy-links">
+          <Contact />
+          {pages.map(page => <a key={page.path} href={"/" + page.path}>{page.title}</a>)}
+        </div>
         <div className="footline">
           <small>© {new Date().getUTCFullYear()} ARSR</small>
           {import.meta.env.VITE_CONTRIBUTOR_LINK_ENABLED === "true" ? (
